@@ -2,7 +2,7 @@
 
 Upload a PDF resume and get an instant AI report: an overall score, an ATS compatibility check, a job-match percentage, missing keywords, a section-by-section breakdown and AI rewrites of weak bullet points. Every analysis is saved, so users can track their score over time.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** https://resume-ai-chi-sepia.vercel.app
 
 ## Features
 
