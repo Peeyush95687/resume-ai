@@ -9,6 +9,7 @@ Upload a PDF resume and get an instant AI report: an overall score, an ATS compa
 - 📄 **PDF upload** with drag & drop; text is extracted on the server
 - 🤖 **AI report**: overall score, ATS score, strengths, weaknesses, missing keywords and rewrites
 - 🎯 **Job match**: paste a job description to get a match % for that role
+- ✉️ **Cover letter generator**: paste a job description, pick a saved resume (or upload one), choose a tone and length, and get a tailored letter. It shows which job requirement each claim answers and which skills you're missing. Edit any paragraph by hand or rewrite it with AI ("shorter", "more confident", or your own instruction), then copy it or download it as .txt or PDF. The AI may only use facts from your resume; missing numbers become `[X%]` placeholders.
 - 🔁 **Multi-provider LLM router** with automatic fallback (Groq → Gemini → OpenRouter, or any OpenAI-compatible server such as [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi))
 - ✅ **Validated AI output**: Zod checks the JSON reply, and invalid answers fall through to the next provider
 - 🔐 **Auth** with GitHub / Google (Auth.js)

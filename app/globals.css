@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark mode is a `dark` class on <html>, set by next-themes (see components/theme-provider.tsx).
+   This makes Tailwind's `dark:` utilities follow the user's chosen theme, not just the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
@@ -13,24 +17,23 @@
   --bad: #dc2626;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0f19;
-    --foreground: #e2e8f0;
-    --card: #111827;
-    --muted: #94a3b8;
-    --border: #1f2937;
-    --primary: #818cf8;
-    --primary-soft: #1e1b4b;
-    --good: #4ade80;
-    --warn: #fbbf24;
-    --bad: #f87171;
-  }
+.dark {
+  --background: #0b0f19;
+  --foreground: #e2e8f0;
+  --card: #111827;
+  --muted: #94a3b8;
+  --border: #1f2937;
+  --primary: #818cf8;
+  --primary-soft: #1e1b4b;
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
 }
 
 /* PDF download: always print in the light theme with real colors */
 @media print {
-  :root {
+  :root,
+  :root.dark {
     --background: #ffffff;
     --foreground: #0f172a;
     --card: #ffffff;

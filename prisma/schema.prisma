@@ -16,7 +16,8 @@ model User {
   name      String?
   image     String?
   createdAt DateTime   @default(now())
-  analyses  Analysis[]
+  analyses     Analysis[]
+  coverLetters CoverLetter[]
 }
 
 model Analysis {
@@ -32,6 +33,26 @@ model Analysis {
   result         Json // full AI report (strengths, weaknesses, rewrites...)
   provider       String // which AI provider answered (groq / gemini / ...)
   createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model CoverLetter {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileName       String // resume the letter was written from
+  resumeText     String
+  jobDescription String
+  companyName    String
+  roleTitle      String
+  tone           String
+  matchScore     Int
+  result         Json // match details + the letter (greeting, paragraphs, closing)
+  rewrites       Int      @default(0) // AI paragraph rewrites used (capped per letter)
+  provider       String // which AI provider answered
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@index([userId, createdAt])
 }

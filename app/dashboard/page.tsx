@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FileText, Trash2 } from "lucide-react";
+import { FileText, Mail, Trash2 } from "lucide-react";
+import { deleteCoverLetter } from "@/app/cover-letter/[id]/actions";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { ScoreChart } from "@/components/score-chart";
@@ -13,6 +14,12 @@ export default async function DashboardPage() {
     where: { userId: user.id },
     orderBy: { createdAt: "desc" },
     select: { id: true, fileName: true, score: true, atsScore: true, jobMatch: true, createdAt: true },
+  });
+
+  const coverLetters = await db.coverLetter.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, companyName: true, roleTitle: true, matchScore: true, tone: true, createdAt: true },
   });
 
   const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
@@ -84,6 +91,44 @@ export default async function DashboardPage() {
           </section>
         </>
       )}
+
+      <section className="rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-between border-b border-border p-6">
+          <h2 className="text-lg font-semibold">Cover letters</h2>
+          <Link href="/cover-letter" className="text-sm font-medium text-primary hover:underline">
+            Write new
+          </Link>
+        </div>
+        {coverLetters.length === 0 ? (
+          <div className="p-10 text-center">
+            <Mail className="mx-auto h-8 w-8 text-muted" />
+            <p className="mt-3 text-sm text-muted">No cover letters yet. Paste a job description to write your first.</p>
+          </div>
+        ) : (
+          <ul className="divide-y divide-border">
+            {coverLetters.map((c) => (
+              <li key={c.id} className="flex items-center gap-4 px-6 py-4">
+                <Link href={`/cover-letter/${c.id}`} className="flex flex-1 items-center gap-4 hover:text-primary">
+                  <span className={`w-10 text-xl font-bold ${scoreColor(c.matchScore)}`}>{c.matchScore}</span>
+                  <span className="flex-1">
+                    <span className="block font-medium">
+                      {[c.roleTitle, c.companyName].filter(Boolean).join(" at ") || "Cover letter"}
+                    </span>
+                    <span className="text-xs text-muted">
+                      {fmt(c.createdAt)} · {c.tone} · Job match {c.matchScore}%
+                    </span>
+                  </span>
+                </Link>
+                <form action={deleteCoverLetter.bind(null, c.id)}>
+                  <button aria-label="Delete cover letter" className="text-muted hover:text-bad">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }
