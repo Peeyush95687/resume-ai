@@ -91,7 +91,7 @@ export function CoverLetterForm({
                   key={s}
                   type="button"
                   onClick={() => setSource(s)}
-                  className={`rounded-md px-3 py-1 ${source === s ? "bg-primary text-white" : "text-muted"}`}
+                  className={`rounded-md px-3 py-1 ${source === s ? "bg-primary text-primary-foreground" : "text-muted"}`}
                 >
                   {s === "saved" ? "Use a saved resume" : "Upload new PDF"}
                 </button>
@@ -230,7 +230,7 @@ export function CoverLetterForm({
 
       <button
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-70"
       >
         {loading ? (
           <>

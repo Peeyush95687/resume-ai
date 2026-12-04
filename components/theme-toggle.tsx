@@ -19,7 +19,7 @@ const useMounted = () =>
   );
 
 /** Light / Dark / System switch for the navbar. */
-export function ThemeToggle() {
+export function ThemeToggle({ size = "sm" }: { size?: "sm" | "lg" }) {
   const { theme, setTheme } = useTheme();
   // The saved theme is only known in the browser, so render a neutral
   // placeholder on the server to avoid a hydration mismatch.
@@ -38,7 +38,7 @@ export function ThemeToggle() {
             aria-label={label}
             title={label}
             onClick={() => setTheme(value)}
-            className={`rounded-md p-1.5 transition ${
+            className={`flex items-center justify-center rounded-md transition ${size === "lg" ? "h-11 w-11" : "h-7 w-7"} ${
               active ? "bg-primary-soft text-primary" : "text-muted hover:text-foreground"
             }`}
           >

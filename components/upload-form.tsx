@@ -119,7 +119,7 @@ export function UploadForm() {
 
       <button
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-white hover:opacity-90 disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground hover:opacity-90 disabled:opacity-70"
       >
         {loading ? (
           <>

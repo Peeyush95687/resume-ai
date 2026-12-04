@@ -35,7 +35,7 @@ export default async function DashboardPage() {
           <p className="text-sm text-muted">Welcome back{user.name ? `, ${user.name.split(" ")[0]}` : ""} 👋</p>
           <h1 className="text-3xl font-bold">Dashboard</h1>
         </div>
-        <Link href="/analyze" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white">
+        <Link href="/analyze" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
           New analysis
         </Link>
       </div>

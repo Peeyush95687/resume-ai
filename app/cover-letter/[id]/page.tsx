@@ -30,7 +30,7 @@ export default async function CoverLetterResultPage({ params }: PageProps<"/cove
           </p>
           <h1 className="text-3xl font-bold">{heading}</h1>
         </div>
-        <Link href="/cover-letter" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white">
+        <Link href="/cover-letter" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
           New cover letter
         </Link>
       </div>

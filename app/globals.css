@@ -4,30 +4,38 @@
    This makes Tailwind's `dark:` utilities follow the user's chosen theme, not just the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Palette: warm paper ground, green-black ink, one deep-teal accent.
+   --primary-foreground is the text color that sits on a solid --primary fill. */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f8f9f7;
+  --foreground: #0c1413;
   --card: #ffffff;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #4f46e5;
-  --primary-soft: #eef2ff;
-  --good: #16a34a;
-  --warn: #d97706;
+  --muted: #56625f;
+  --border: #e2e7e4;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e3f3ef;
+  --highlight: #fde68a;
+  --good: #15803d;
+  --warn: #92400e;
   --bad: #dc2626;
+  --dot: #c9d2ce;
 }
 
 .dark {
-  --background: #0b0f19;
-  --foreground: #e2e8f0;
-  --card: #111827;
-  --muted: #94a3b8;
-  --border: #1f2937;
-  --primary: #818cf8;
-  --primary-soft: #1e1b4b;
+  --background: #090e0d;
+  --foreground: #e4ebe9;
+  --card: #0f1615;
+  --muted: #95a3a0;
+  --border: #1e2826;
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --primary-soft: #0c2926;
+  --highlight: #5c4813;
   --good: #4ade80;
   --warn: #fbbf24;
   --bad: #f87171;
+  --dot: #243230;
 }
 
 /* PDF download: always print in the light theme with real colors */
@@ -35,12 +43,14 @@
   :root,
   :root.dark {
     --background: #ffffff;
-    --foreground: #0f172a;
+    --foreground: #0c1413;
     --card: #ffffff;
     --muted: #475569;
-    --border: #e2e8f0;
-    --primary: #4f46e5;
-    --primary-soft: #eef2ff;
+    --border: #e2e7e4;
+    --primary: #0f766e;
+    --primary-foreground: #ffffff;
+    --primary-soft: #e3f3ef;
+    --highlight: #fde68a;
     --good: #16a34a;
     --warn: #d97706;
     --bad: #dc2626;
@@ -61,15 +71,110 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-highlight: var(--highlight);
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-padding-top: 5rem; /* in-page anchors land below the sticky navbar */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Signature detail: a highlighter swipe under a phrase. Drawn with CSS so it
+   works without JavaScript; skipped entirely for reduced motion. */
+.marker {
+  position: relative;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.marker::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 60% -0.1em 0.06em -0.1em;
+  border-radius: 0.2em;
+  background: color-mix(in oklab, var(--primary) 24%, transparent);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marker::after {
+    animation: marker-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+  }
+}
+@keyframes marker-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Same swipe for highlighted words in the rewrite demo (--d = delay) */
+.hl {
+  position: relative;
+  isolation: isolate;
+}
+.hl::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.12em -0.1em 0.02em;
+  border-radius: 0.22em;
+  background: var(--hl-color);
+  transform-origin: left center;
+}
+.hl-verb {
+  --hl-color: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+.hl-metric {
+  --hl-color: var(--highlight);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hl::after {
+    animation: marker-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+  }
+}
+
+/* FAQ accordion: native <details>, height animates where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.3s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Fading dot grid used behind the hero */
+.dot-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
 }
