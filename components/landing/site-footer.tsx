@@ -6,6 +6,7 @@ const product = [
   { href: "/cover-letter", label: "Cover letter" },
   { href: "/dashboard", label: "Dashboard" },
   { href: "/sample-report", label: "Sample report" },
+  { href: "https://myr.jeetgr.dev/", label: "Resume builder" },
 ];
 
 const about = [

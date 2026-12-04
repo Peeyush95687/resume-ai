@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ReportMockup } from "@/components/landing/report-mockup";
@@ -37,13 +37,22 @@ export function Hero() {
             </Link>
           </div>
 
-          <Link
-            href="/cover-letter"
-            className="group mt-3 inline-flex items-center gap-1 rounded py-2 text-sm text-muted transition hover:text-primary"
-          >
-            or write a tailored cover letter
-            <ArrowRight aria-hidden className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+          <div className="mt-3 flex flex-wrap gap-x-6 text-sm text-muted">
+            <Link
+              href="/cover-letter"
+              className="group inline-flex items-center gap-1 rounded py-2 transition hover:text-primary"
+            >
+              or write a tailored cover letter
+              <ArrowRight aria-hidden className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href="https://myr.jeetgr.dev/"
+              className="group inline-flex items-center gap-1 rounded py-2 transition hover:text-primary"
+            >
+              No resume yet? Build one
+              <ArrowUpRight aria-hidden className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </div>
 
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
             {trust.map((t) => (

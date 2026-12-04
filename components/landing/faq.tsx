@@ -40,6 +40,18 @@ const faqs: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "I don't have a resume yet. Where do I start?",
+    a: (
+      <>
+        Build one first at{" "}
+        <a href="https://myr.jeetgr.dev/" className={linkClass}>
+          myr.jeetgr.dev
+        </a>
+. Once you have it as a PDF, upload it here to get your score and rewrites.
+      </>
+    ),
+  },
+  {
     q: "How is the score calculated?",
     a: (
       <>
